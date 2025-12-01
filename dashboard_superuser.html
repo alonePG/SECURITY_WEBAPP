@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard — สายตรวจ / ผู้จัดการโซน</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">ระบบปฏิบัติงาน รปภ.</a>
+        <div class="d-flex align-items-center">
+          <span class="navbar-text me-3">
+            Role:
+            <span class="badge bg-light text-dark"
+              >SUPERUSER (สายตรวจ/ผู้จัดการ)</span
+            >
+          </span>
+          <button class="btn btn-outline-light btn-sm" onclick="logout()">
+            ออกจากระบบ
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">แดชบอร์ด สายตรวจ / ผู้จัดการโซน</h1>
+      </div>
+      <p class="text-muted">
+        สำหรับผู้ที่ดูแลหลายหน่วย/หลายไซต์ในโซนเดียวกัน
+        ใช้ตรวจสอบการลงเวลาปฏิบัติงานและรายงานจากพื้นที่ (ในเฟสถัดไป)
+      </p>
+
+      <div class="alert alert-success">
+        ยินดีต้อนรับคุณ
+        <strong><span id="displayName">-</span></strong>
+      </div>
+
+      <div class="row g-3">
+        <!-- รายงานในโซน -->
+        <div class="col-lg-6">
+          <div class="card h-100 border-success">
+            <div class="card-body">
+              <h5 class="card-title">ภาพรวมการลงเวลาของโซนที่รับผิดชอบ</h5>
+              <p class="card-text">
+                ในเฟสถัดไป หน้านี้จะแสดงข้อมูลการลงเวลาเข้า–ออกของไซต์ที่คุณดูแล
+              </p>
+              <ul class="mb-0">
+                <li>ดูข้อมูลเข้า–ออกของหน่วยในโซน</li>
+                <li>กรองตามวันที่ / หน่วยงาน / เวร</li>
+                <li>ตรวจสอบความผิดปกติ เช่น ไม่ลงเวลา / ลงช้า</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- รายงานเหตุ / เหตุการณ์ -->
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">การตรวจสอบรายงานจากหน่วย</h5>
+              <p class="card-text">
+                ใช้สำหรับตรวจงานรายวัน เช่น รายงานเหตุการณ์, บันทึกพิเศษจาก รปภ.
+              </p>
+              <ul class="mb-0">
+                <li>ดูรายงานที่ส่งมาจากหน่วยในโซน</li>
+                <li>ตรวจสอบรายละเอียดและรูปประกอบ (ถ้ามี)</li>
+                <li>ใช้ประกอบการประเมินการทำงานของหน่วย</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    <script>
+      // อนุญาตเฉพาะ SUPERUSER เท่านั้น
+      requireRole(["SUPERUSER"]);
+      initDashboard();
+    </script>
+  </body>
+</html>
